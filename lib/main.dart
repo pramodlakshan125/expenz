@@ -1,3 +1,5 @@
+import 'package:expenz/core/constants/app_colors.dart';
+import 'package:expenz/features/navigation/main_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,10 +12,23 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Expenz',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(body: Center(child: Text('Expenz'))),
+      theme: ThemeData(
+        fontFamily: 'Inter',
+        colorScheme: const ColorScheme.light(
+          primary: AppColors.primary,
+          onPrimary: AppColors.textOnPrimary,
+          secondary: AppColors.safeState,
+          error: AppColors.dangerState,
+          surface: AppColors.cardSurface,
+          onSurface: AppColors.textPrimary,
+          onSurfaceVariant: AppColors.textSecondary,
+        ),
+        scaffoldBackgroundColor: AppColors.background,
+      ),
+      home: const MainScreen(),
     );
   }
 }
