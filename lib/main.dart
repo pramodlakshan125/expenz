@@ -1,5 +1,6 @@
 import 'package:expenz/core/constants/app_colors.dart';
 import 'package:expenz/features/navigation/main_screen.dart';
+import 'package:expenz/features/onboarding/presentation/first_launch_gate.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: AppColors.background,
       ),
-      home: const MainScreen(),
+      home: FirstLaunchGate(builder: (context) => const MainScreen()),
     );
   }
 }
