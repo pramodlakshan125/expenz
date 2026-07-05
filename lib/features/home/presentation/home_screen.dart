@@ -1,7 +1,6 @@
 import 'package:expenz/features/home/presentation/widgets/home_header.dart';
 import 'package:expenz/features/home/presentation/widgets/quick_actions_row.dart';
 import 'package:expenz/features/home/presentation/widgets/recent_transactions.dart';
-import 'package:expenz/features/transactions/data/dummy_transactions.dart';
 import 'package:expenz/features/transactions/models/transaction_model.dart';
 import 'package:flutter/material.dart';
 
@@ -29,7 +28,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = transactions.isEmpty ? DummyTransactions.list : transactions;
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: SafeArea(
@@ -46,7 +44,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             RecentTransactions(
-              transactions: items,
+              transactions: transactions,
               maxItems: 4,
               onSeeAll: onSeeAll,
             ),

@@ -1,4 +1,6 @@
 import 'package:expenz/core/constants/app_colors.dart';
+import 'package:expenz/features/auth/auth_error.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -26,7 +28,9 @@ class _ForgotPasswordState extends State<ForgotPassword> {
     setState(() => _isLoading = true);
 
     try {
-      await Future.delayed(const Duration(milliseconds: 600));
+      await FirebaseAuth.instance.sendPasswordResetEmail(
+        email: mailcontroller.text.trim(),
+      );
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -36,6 +40,14 @@ class _ForgotPasswordState extends State<ForgotPassword> {
         ),
       );
       Navigator.pop(context);
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.redAccent,
+          content: Text(authErrorMessage(e)),
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
