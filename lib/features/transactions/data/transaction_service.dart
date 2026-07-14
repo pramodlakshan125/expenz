@@ -8,6 +8,15 @@ class TransactionService {
   static final _errors = StreamController<Object>.broadcast();
   static Stream<Object> get writeErrors => _errors.stream;
 
+  final FirebaseFirestore? _firestore;
+  final FirebaseAuth? _auth;
+
+  TransactionService({FirebaseFirestore? firestore, FirebaseAuth? auth})
+    : _firestore = firestore,
+      _auth = auth;
+
+  /// Firestore updates its local cache immediately; do not wait for its server
+  /// acknowledgement in an offline UI. Keep listening for rejected writes.
   void queue(TransactionModel transaction) {
     unawaited(
       add(transaction).catchError((Object error, StackTrace stack) {
@@ -17,9 +26,9 @@ class TransactionService {
   }
 
   CollectionReference<Map<String, dynamic>> get _collection {
-    final user = FirebaseAuth.instance.currentUser;
+    final user = (_auth ?? FirebaseAuth.instance).currentUser;
     if (user == null) throw StateError('Please sign in to save transactions.');
-    return FirebaseFirestore.instance
+    return (_firestore ?? FirebaseFirestore.instance)
         .collection('users')
         .doc(user.uid)
         .collection('transactions');
@@ -45,13 +54,29 @@ class TransactionService {
         }).toList(),
       );
 
-  Future<void> add(TransactionModel transaction) =>
-      _collection.doc(transaction.id).set({
-        'title': transaction.title,
-        'category': transaction.category,
-        'amount': transaction.amount,
-        'date': Timestamp.fromDate(transaction.date),
-        'type': transaction.type.name,
-        if (transaction.accountId != null) 'accountId': transaction.accountId,
-      });
+  Future<void> add(TransactionModel transaction) {
+    final title = transaction.title.trim();
+    final category = transaction.category.trim();
+    if (title.isEmpty) {
+      return Future.error(ArgumentError('Transaction title cannot be empty.'));
+    }
+    if (category.isEmpty) {
+      return Future.error(
+        ArgumentError('Transaction category cannot be empty.'),
+      );
+    }
+    if (!transaction.amount.isFinite || transaction.amount <= 0) {
+      return Future.error(
+        ArgumentError('Transaction amount must be a positive number.'),
+      );
+    }
+    return _collection.doc(transaction.id).set({
+      'title': title,
+      'category': category,
+      'amount': transaction.amount,
+      'date': Timestamp.fromDate(transaction.date),
+      'type': transaction.type.name,
+      if (transaction.accountId != null) 'accountId': transaction.accountId,
+    });
+  }
 }
