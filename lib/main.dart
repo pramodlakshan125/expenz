@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:expenz/core/constants/app_colors.dart';
+import 'package:expenz/core/theme/app_theme.dart';
 import 'package:expenz/core/theme/appearance_settings.dart';
 import 'package:expenz/features/auth/presentation/login_screen.dart';
 import 'package:expenz/features/navigation/main_screen.dart';
@@ -17,6 +17,7 @@ Future<void> main() async {
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
   await AppearanceSettings.load();
+
   runApp(const MyApp());
 }
 
@@ -28,34 +29,12 @@ class MyApp extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: AppearanceSettings.mode,
       builder: (context, mode, child) => MaterialApp(
+        scrollBehavior: const AppScrollBehavior(),
         themeMode: mode,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
         title: 'Expenz',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          fontFamily: 'Inter',
-          colorScheme: const ColorScheme.light(
-            primary: AppColors.primary,
-            onPrimary: AppColors.textOnPrimary,
-            secondary: AppColors.safeState,
-            error: AppColors.dangerState,
-            surface: AppColors.cardSurface,
-            onSurface: AppColors.textPrimary,
-            onSurfaceVariant: AppColors.textSecondary,
-          ),
-          scaffoldBackgroundColor: AppColors.background,
-        ),
-        darkTheme: ThemeData(
-          brightness: Brightness.dark,
-          fontFamily: 'Inter',
-          colorScheme: const ColorScheme.dark(
-            primary: AppColors.darkAccent,
-            onPrimary: AppColors.darkBackground,
-            surface: AppColors.darkCardSurface,
-            onSurface: AppColors.darkText,
-            onSurfaceVariant: AppColors.darkTextSecondary,
-          ),
-          scaffoldBackgroundColor: AppColors.darkBackground,
-        ),
         home: FirstLaunchGate(
           builder: (context) => StreamBuilder<User?>(
             stream: FirebaseAuth.instance.userChanges(),
@@ -65,7 +44,10 @@ class MyApp extends StatelessWidget {
                   body: Center(child: CircularProgressIndicator()),
                 );
               }
-              return snapshot.hasData ? const MainScreen() : const LogIn();
+              if (snapshot.hasData) {
+                return const MainScreen();
+              }
+              return const LogIn();
             },
           ),
         ),
