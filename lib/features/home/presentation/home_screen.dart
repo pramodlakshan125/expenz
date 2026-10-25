@@ -1,9 +1,13 @@
+import 'package:expenz/features/goals/presentation/goals_page.dart';
+import 'package:expenz/features/transactions/models/transaction_model.dart';
+import 'package:expenz/features/budget/presentation/widgets/budget_home_section.dart';
 import 'package:expenz/features/home/presentation/widgets/home_header.dart';
 import 'package:expenz/features/home/presentation/widgets/quick_actions_row.dart';
 import 'package:expenz/features/home/presentation/widgets/recent_transactions.dart';
-import 'package:expenz/features/transactions/models/transaction_model.dart';
 import 'package:flutter/material.dart';
 
+/// The Home tab. It only places the pieces.
+/// Each piece lives in its own file in widgets/home/.
 class HomeScreen extends StatelessWidget {
   final String userName;
   final bool isActive;
@@ -13,7 +17,6 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback? onSeeAll;
   final VoidCallback? onGoals;
   final VoidCallback? onInsights;
-
   const HomeScreen({
     super.key,
     this.userName = '',
@@ -32,22 +35,32 @@ class HomeScreen extends StatelessWidget {
       color: Theme.of(context).scaffoldBackgroundColor,
       child: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          padding: EdgeInsets.fromLTRB(20, 16, 20, 24),
           children: [
+            // Step 4: header
             HomeHeader(userName: userName, hasNotification: true),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
+
+            BudgetHomeSection(isActive: isActive),
+            SizedBox(height: 24),
+
+            // Step 6: quick actions
             QuickActionsRow(
               onAddExpense: onAddExpense,
               onAddIncome: onAddIncome,
               onGoals: onGoals,
               onInsights: onInsights,
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
+
+            // Recent saved transactions
             RecentTransactions(
               transactions: transactions,
               maxItems: 4,
               onSeeAll: onSeeAll,
             ),
+            SizedBox(height: 24),
+            GoalsSection(preview: true, onSeeMore: onGoals),
           ],
         ),
       ),
