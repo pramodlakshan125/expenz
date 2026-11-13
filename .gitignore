@@ -17,7 +17,11 @@ migrate_working_dir/
 *.ipr
 *.iws
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+
+# FVM (version is pinned in .fvmrc)
+.fvm/
 
 # Secrets, environment files & signing keys
 .env
