@@ -12,18 +12,50 @@
 .swiftpm/
 migrate_working_dir/
 
-# IntelliJ related
+# IDE & Editor
 *.iml
 *.ipr
 *.iws
 .idea/
+.vscode/
+
+# Secrets, environment files & signing keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+android/key.properties
+key.properties
+serviceAccountKey.json
+firebase-adminsdk-*.json
+
+# Firebase local logs & cache
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+.firebase/
 
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
 /build/
 /coverage/
+
+# Symbolication & Obfuscation
+app.*.symbols
+app.*.map.json
+
+# Android build outputs
+/android/build/
+/android/app/debug
+/android/app/profile
+/android/app/release
