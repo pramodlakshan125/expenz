@@ -47,11 +47,15 @@ firebase deploy --only firestore:rules --project expenz-4f7ab
 
 ## Running & Testing
 
+This project pins **Flutter 3.47.9** (Dart 3.13) via [FVM](https://fvm.app/) in `.fvmrc` and `.vscode/settings.json`:
+
 ```sh
-flutter pub get
-flutter analyze --no-fatal-infos
-flutter test
-flutter run
+dart pub global activate fvm
+fvm install
+fvm flutter pub get
+fvm flutter analyze
+fvm flutter test
+fvm flutter run
 ```
 
 For daily budget and account reconciliation behavior, see:
